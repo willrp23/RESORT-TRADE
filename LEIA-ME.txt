@@ -1,0 +1,26 @@
+# RESORT TRADE
+
+Plataforma educacional de análise e simulação de operações. Feita em HTML, CSS e JavaScript puro, sem backend e sem dependências obrigatórias.
+
+## Executar no computador
+1. Extraia o ZIP.
+2. Abra `index.html` no navegador.
+3. Pronto: o simulador funciona localmente.
+
+## Publicar gratuitamente no Cloudflare Pages
+1. Crie uma conta em https://dash.cloudflare.com/ (gratuita).
+2. Abra **Workers & Pages**.
+3. Selecione **Create application** e depois **Pages** / **Upload assets** (o nome pode variar conforme a interface).
+4. Envie os três arquivos: `index.html`, `style.css` e `app.js` (ou envie a pasta do projeto, se a interface oferecer essa opção).
+5. Dê o nome `resort-trade` e conclua a publicação.
+6. A Cloudflare mostrará um endereço `*.pages.dev` para acessar o site.
+
+Alternativa: publique pelo GitHub conectando um repositório em Cloudflare Pages. Para este projeto estático, não é necessário build command; a pasta de saída é a raiz do repositório.
+
+## Importante
+- Todos os preços são ilustrativos e estáticos.
+- O saldo inicial de R$ 10.000,00 é fictício.
+- Compras e vendas são simuladas somente no navegador.
+- Não há login, banco de dados, integração com corretora ou envio de ordens reais.
+- O Google Fonts pode não carregar sem internet; o site continua usando fontes alternativas.
+- O estado do simulador não é persistido após atualizar a página.
