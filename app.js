@@ -12,7 +12,7 @@ const money=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const fmt=(v,a=2)=>v.toLocaleString("pt-BR",{minimumFractionDigits:a,maximumFractionDigits:a});
 const priceText=(k)=>k==="BTC"||k==="ETH"?"$ "+fmt(assets[k].price):"R$ "+fmt(assets[k].price);
 
-// TradingView: gráfico externo de referência. As ordens do simulador continuam fictícias.
+// TradingView: gráfico externo com atribuição visível. As ordens do simulador continuam fictícias.
 const tvSymbols={BTC:"BINANCE:BTCUSDT",ETH:"BINANCE:ETHUSDT",PETR4:"BMFBOVESPA:PETR4",VALE3:"BMFBOVESPA:VALE3",USD:"FX_IDC:USDBRL"};
 function renderTradingViewChart(){
  const host=$("tradingview-chart"); if(!host) return;

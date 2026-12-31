@@ -18,3 +18,14 @@
 .tradingview-chart .tradingview-widget-container{height:100%;width:100%}
 .tradingview-chart .tradingview-widget-container__widget{height:calc(100% - 28px);width:100%}
 @media(max-width:760px){.tradingview-chart-wrap{height:420px;min-height:360px}.live-source{font-size:10px}.ticker-container{min-height:54px}}
+
+
+/* RESORT TRADE 3.0 — selo de atribuição TradingView */
+.tv-seal{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid #2b4058;border-radius:8px;background:#0c1724;color:#aebed0;text-decoration:none;font-size:10px;line-height:1;white-space:nowrap;transition:border-color .2s,background .2s}
+.tv-seal:hover{border-color:#4b91d8;background:#102033}
+.tv-seal-mark{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#2962ff;color:#fff;font:700 10px 'Space Grotesk';letter-spacing:-.5px}
+.tv-seal b{color:#e8f1fb;font-weight:700}
+.tv-external{color:#8aa4c4;font-size:12px}
+.chart-legend a{color:#8aaeff;text-decoration:none}
+.chart-legend a:hover{text-decoration:underline}
+@media(max-width:520px){.tv-seal{font-size:9px;padding:6px 7px;gap:5px}.tv-seal-mark{width:19px;height:19px}.price-line{flex-wrap:wrap;justify-content:space-between}}

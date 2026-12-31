@@ -1,18 +1,19 @@
-RESORT TRADE 2.0 — INSTRUÇÕES
+RESORT TRADE 3.0 — INSTRUÇÕES
 
 Arquivos: index.html, style.css, app.js.
 
 PUBLICAÇÃO NO GITHUB PAGES
-1. Abra o repositório RESORT-TRADE.
-2. Substitua os arquivos index.html, style.css e app.js pelos desta versão.
-3. Faça commit diretamente na branch main.
-4. Aguarde a implantação do GitHub Pages e atualize o site com Ctrl+F5.
+1. Abra o repositório willrp23/RESORT-TRADE.
+2. Abra cada arquivo index.html, style.css e app.js.
+3. Clique no lápis (Edit this file), substitua todo o conteúdo pelo arquivo correspondente desta versão e confirme em Commit changes, diretamente na branch main.
+4. Aguarde o GitHub Pages concluir a publicação.
+5. Abra o endereço do site e pressione Ctrl+F5 para limpar o cache.
 
-NOVIDADES
-- Faixa de cotações do TradingView.
-- Gráfico avançado do TradingView para BTC, ETH, PETR4, VALE3 e USD/BRL.
-- Indicadores RSI e MACD no gráfico.
-- O simulador continua usando preços fictícios e saldo demonstrativo.
+NOVIDADES 3.0
+- Selo visual de atribuição com link para o TradingView junto ao gráfico.
+- Crédito clicável TradingView também na legenda do gráfico.
+- Mantidos o ticker, os gráficos externos, os indicadores RSI e MACD e a seleção de ativos/períodos.
+- Mantidos o simulador, carteira virtual, histórico e área de aprendizagem.
 
 IMPORTANTE
-Os widgets do TradingView dependem de conexão com a internet e de disponibilidade do ativo/bolsa no TradingView. As cotações podem ter atraso conforme a fonte e o mercado. O simulador não envia ordens, não conecta a corretoras e não movimenta dinheiro real.
+O selo é uma atribuição à fonte do gráfico, não significa parceria, patrocínio ou certificação da RESORT TRADE pelo TradingView. Os widgets dependem de internet e da disponibilidade dos ativos no TradingView. Cotações podem ter atraso. Valores do simulador e da carteira são fictícios; nenhuma ordem é enviada a corretoras.
