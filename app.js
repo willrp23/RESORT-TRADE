@@ -11,23 +11,29 @@ const $=id=>document.getElementById(id);
 const money=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const fmt=(v,a=2)=>v.toLocaleString("pt-BR",{minimumFractionDigits:a,maximumFractionDigits:a});
 const priceText=(k)=>k==="BTC"||k==="ETH"?"$ "+fmt(assets[k].price):"R$ "+fmt(assets[k].price);
+
+// TradingView: gráfico externo de referência. As ordens do simulador continuam fictícias.
+const tvSymbols={BTC:"BINANCE:BTCUSDT",ETH:"BINANCE:ETHUSDT",PETR4:"BMFBOVESPA:PETR4",VALE3:"BMFBOVESPA:VALE3",USD:"FX_IDC:USDBRL"};
+function renderTradingViewChart(){
+ const host=$("tradingview-chart"); if(!host) return;
+ host.innerHTML="";
+ const container=document.createElement("div"); container.className="tradingview-widget-container"; container.style.height="100%"; container.style.width="100%";
+ const widget=document.createElement("div"); widget.className="tradingview-widget-container__widget"; widget.style.height="calc(100% - 32px)"; widget.style.width="100%";
+ const credit=document.createElement("div"); credit.className="tradingview-widget-copyright"; credit.innerHTML='<a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank"><span class="blue-text">Ver no TradingView</span></a>';
+ const script=document.createElement("script"); script.type="text/javascript"; script.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js"; script.async=true;
+ const intervals={"1D":"D","1S":"W","1M":"M"};
+ script.text=JSON.stringify({autosize:true,symbol:tvSymbols[selected]||"BINANCE:BTCUSDT",interval:intervals[$("timeframe")?.value]||"D",timezone:"America/Sao_Paulo",theme:"dark",style:"1",locale:"br",allow_symbol_change:true,calendar:false,hide_side_toolbar:false,withdateranges:true,details:true,hotlist:false,show_popup_button:true,popup_width:"1000",popup_height:"650",studies:["STD;RSI","STD;MACD"],support_host:"https://www.tradingview.com"});
+ container.append(widget,credit,script); host.append(container);
+}
+
 function renderNumbers(){
  const invested=Object.entries(positions).reduce((s,[k,p])=>s+p.qty*assets[k].price,0);
  $("balance").textContent=money(balance);$("equity").textContent=money(balance+invested);
  $("pnl").textContent=money(realized);$("pnl").className=realized>=0?"positive":"negative";
  $("tradeCount").textContent=trades.length;
 }
-function drawChart(){
- const c=$("priceChart"),ctx=c.getContext("2d"),rect=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
- c.width=rect.width*dpr;c.height=rect.height*dpr;ctx.scale(dpr,dpr);
- const w=rect.width,h=rect.height;ctx.clearRect(0,0,w,h);
- for(let i=0;i<5;i++){let y=12+i*(h-24)/4;ctx.strokeStyle="#203044";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
- let seed=selected.split("").reduce((a,b)=>a+b.charCodeAt(0),0)+$("timeframe").selectedIndex*17;
- let vals=[],v=0.48;for(let i=0;i<64;i++){seed=(seed*9301+49297)%233280;v+=((seed/233280)-.48)*.095;v=Math.max(.12,Math.min(.88,v));vals.push(v)}
- const grad=ctx.createLinearGradient(0,0,0,h);grad.addColorStop(0,"rgba(49,214,154,.20)");grad.addColorStop(1,"rgba(49,214,154,0)");
- ctx.beginPath();vals.forEach((n,i)=>{let x=i*w/(vals.length-1),y=h-12-n*(h-24);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.closePath();ctx.fillStyle=grad;ctx.fill();
- ctx.beginPath();vals.forEach((n,i)=>{let x=i*w/(vals.length-1),y=h-12-n*(h-24);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.strokeStyle="#31d69a";ctx.lineWidth=2;ctx.stroke();
-}
+function drawChart(){ renderTradingViewChart(); }
+
 function renderWatch(){
  $("watchlist").innerHTML=Object.keys(assets).map(k=>{let a=assets[k];return `<div class="watch-item"><div class="asset-name"><span class="coin">${k.slice(0,2)}</span><div><b>${a.name}</b><small>${a.symbol}</small></div></div><div class="watch-price">${priceText(k)}</div><div class="watch-change ${a.change>=0?"positive":"negative"}">${a.change>=0?"+":""}${fmt(a.change)}%</div></div>`}).join("");
 }
@@ -63,7 +69,7 @@ function submitTrade(){
  }
  renderNumbers();renderPositions();renderHistory();renderWatch();
 }
-function setAsset(k){selected=k;$("assetSelect").value=k;$("tradeAsset").value=k;$("chartName").textContent=assets[k].name;$("chartPrice").textContent=priceText(k);$("chartChange").textContent=(assets[k].change>=0?"+":"")+fmt(assets[k].change)+"%";$("chartChange").className=assets[k].change>=0?"positive":"negative";updateTradeForm();drawChart()}
+function setAsset(k){selected=k;$("assetSelect").value=k;$("tradeAsset").value=k;$("chartName").textContent=assets[k].name+" · "+assets[k].symbol;$("chartPrice").textContent="Gráfico TradingView";updateTradeForm();drawChart()}
 function showView(view){
  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===view));
  document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
@@ -76,7 +82,7 @@ document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=
 $("assetSelect").addEventListener("change",e=>setAsset(e.target.value));
 $("tradeAsset").addEventListener("change",e=>{selected=e.target.value;updateTradeForm()});
 $("quantity").addEventListener("input",updateTradeForm);
-$("timeframe").addEventListener("change",drawChart);
+$("timeframe").addEventListener("change",renderTradingViewChart);
 document.querySelectorAll(".segment").forEach(b=>b.addEventListener("click",()=>{side=b.dataset.side;document.querySelectorAll(".segment").forEach(x=>x.classList.toggle("active",x===b));updateTradeForm()}));
 $("submitTrade").addEventListener("click",submitTrade);
 $("marketSearch").addEventListener("input",e=>renderMarkets(e.target.value));
@@ -85,4 +91,4 @@ $("resetBtn").addEventListener("click",()=>{if(confirm("Reiniciar a conta demo e
 $("dateNow").textContent=new Date().toLocaleDateString("pt-BR",{day:"2-digit",month:"short",year:"numeric"});
 $("tradeAsset").innerHTML=Object.entries(assets).map(([k,a])=>`<option value="${k}">${a.name} (${k})</option>`).join("");
 renderNumbers();renderWatch();renderMarkets();renderHistory();renderPositions();setAsset("BTC");
-window.addEventListener("resize",drawChart);
+window.addEventListener("resize",()=>{});

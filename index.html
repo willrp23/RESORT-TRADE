@@ -35,6 +35,11 @@
       </header>
 
       <section class="view active" id="dashboard">
+        <article class="panel live-market-panel">
+          <div class="panel-head"><div><span class="section-kicker">MERCADO EM TEMPO REAL*</span><h3>Cotações acompanhadas</h3></div><span class="live-source">Widget TradingView</span></div>
+          <div class="tradingview-widget-container ticker-container"><div class="tradingview-widget-container__widget"></div><div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank"><span class="blue-text">Acompanhar no TradingView</span></a></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>{"symbols":[{"proName":"BINANCE:BTCUSDT","title":"Bitcoin"},{"proName":"BINANCE:ETHUSDT","title":"Ethereum"},{"proName":"BMFBOVESPA:PETR4","title":"Petrobras"},{"proName":"BMFBOVESPA:VALE3","title":"Vale"},{"proName":"FX_IDC:USDBRL","title":"Dólar/Real"}],"showSymbolLogo":true,"isTransparent":true,"displayMode":"adaptive","colorTheme":"dark","locale":"br"}</script></div>
+          <p class="market-disclaimer">*Disponibilidade, atualização e eventual atraso das cotações dependem da bolsa, do ativo e das condições do TradingView. Conteúdo apenas informativo.</p>
+        </article>
         <div class="welcome-row"><div><h2>Bem-vindo ao seu terminal.</h2><p>Acompanhe os ativos e pratique estratégias sem arriscar dinheiro real.</p></div><span class="demo-pill">● AMBIENTE DE TESTE</span></div>
         <div class="stats-grid">
           <article class="stat-card balance-card"><div class="stat-head"><span>Saldo disponível</span><span class="stat-icon">＄</span></div><strong id="balance">R$ 10.000,00</strong><small>Capital virtual para simulação</small></article>
@@ -45,13 +50,13 @@
 
         <div class="content-grid">
           <article class="panel chart-panel">
-            <div class="panel-head"><div><span class="section-kicker">ANÁLISE DE PREÇO</span><h3 id="chartName">Bitcoin / Dólar</h3></div><div class="chart-controls"><select id="assetSelect" aria-label="Selecionar ativo"><option value="BTC">BTC / USD</option><option value="ETH">ETH / USD</option><option value="PETR4">PETR4</option><option value="VALE3">VALE3</option><option value="USD">USD / BRL</option></select><select id="timeframe" aria-label="Período"><option>1D</option><option>1S</option><option>1M</option></select></div></div>
-            <div class="price-line"><strong id="chartPrice">$ 67,420.00</strong><span id="chartChange" class="positive">+1,24%</span><span class="muted"> • preço ilustrativo</span></div>
-            <div class="chart-wrap"><canvas id="priceChart" aria-label="Gráfico ilustrativo de preços"></canvas></div>
-            <div class="chart-legend"><span><i class="legend-line"></i> Preço simulado</span><span>Dados demonstrativos, não cotações em tempo real</span></div>
+            <div class="panel-head"><div><span class="section-kicker">GRÁFICO DE MERCADO</span><h3 id="chartName">Bitcoin / Dólar</h3></div><div class="chart-controls"><select id="assetSelect" aria-label="Selecionar ativo"><option value="BTC">BTC / USD</option><option value="ETH">ETH / USD</option><option value="PETR4">PETR4</option><option value="VALE3">VALE3</option><option value="USD">USD / BRL</option></select><select id="timeframe" aria-label="Período"><option>1D</option><option>1S</option><option>1M</option></select></div></div>
+            <div class="price-line"><strong id="chartPrice">Gráfico TradingView</strong><span class="live-source">Referência de mercado</span></div>
+            <div class="chart-wrap tradingview-chart-wrap"><div id="tradingview-chart" class="tradingview-chart" aria-label="Gráfico de mercado do TradingView"></div></div>
+            <div class="chart-legend"><span>Gráfico externo do TradingView</span><span>Indicadores RSI e MACD habilitados</span></div>
           </article>
           <article class="panel watch-panel">
-            <div class="panel-head"><div><span class="section-kicker">ACOMPANHAMENTO</span><h3>Lista de ativos</h3></div><button class="text-btn" data-go="markets">Ver todos →</button></div>
+            <div class="panel-head"><div><span class="section-kicker">SIMULAÇÃO</span><h3>Lista de ativos demonstrativos</h3></div><button class="text-btn" data-go="markets">Ver todos →</button></div>
             <div id="watchlist" class="watchlist"></div>
           </article>
         </div>
@@ -62,7 +67,7 @@
       </section>
 
       <section class="view" id="markets">
-        <div class="welcome-row"><div><h2>Mercados acompanhados</h2><p>Valores fictícios para estudo. Não representam preços negociáveis.</p></div></div>
+        <div class="welcome-row"><div><h2>Mercados acompanhados</h2><p>Esta tabela contém valores demonstrativos usados exclusivamente pelo simulador. Consulte o gráfico TradingView para referências de mercado.</p></div></div>
         <article class="panel"><div class="panel-head"><h3>Lista de ativos</h3><input id="marketSearch" class="search" placeholder="Buscar ativo..." aria-label="Buscar ativo"></div><div class="table-scroll"><table><thead><tr><th>ATIVO</th><th>PREÇO DEMO</th><th>VARIAÇÃO</th><th>TIPO</th><th></th></tr></thead><tbody id="marketRows"></tbody></table></div></article>
       </section>
 
@@ -98,7 +103,7 @@
         <div class="notice"><b>Aprenda com responsabilidade.</b> Resultados passados não garantem resultados futuros. Desconfie de promessas de lucro certo ou rápido.</div>
       </section>
 
-      <footer>RESORT TRADE <span>• Plataforma educacional demonstrativa</span><span class="footer-right">Nenhuma cotação ou operação é real.</span></footer>
+      <footer>RESORT TRADE 2.0 <span>• Plataforma educacional demonstrativa</span><span class="footer-right">Ordens e carteira são fictícias; cotações externas via TradingView.</span></footer>
     </main>
   </div>
   <script src="app.js"></script>
