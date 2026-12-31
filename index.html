@@ -1,29 +1,104 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="RESORT TRADE 4.0 — terminal educacional de mercados e simulação."><title>RESORT TRADE 4.0 | Professional Terminal</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
-</head><body>
-<div class="shell"><aside class="sidebar"><a class="brand" href="#dashboard"><span class="brand-logo">R</span><span><b>RESORT<span>TRADE</span></b><small>PROFESSIONAL TERMINAL</small></span></a>
-<div class="side-label">WORKSPACE</div><nav id="navigation">
-<button class="nav active" data-view="dashboard">▦ <span>Visão geral</span></button><button class="nav" data-view="markets">⌁ <span>Mercados</span></button><button class="nav" data-view="simulator">⇄ <span>Operar</span></button><button class="nav" data-view="portfolio">◈ <span>Carteira</span></button><button class="nav" data-view="history">◷ <span>Histórico</span></button><button class="nav" data-view="alerts">♧ <span>Alertas</span></button><button class="nav" data-view="news">▤ <span>Notícias</span></button><button class="nav" data-view="calendar">▦ <span>Calendário</span></button><button class="nav" data-view="learn">⌘ <span>Academia</span></button><button class="nav" data-view="ranking">♛ <span>Ranking demo</span></button>
-</nav><div class="side-bottom"><div class="demo-state"><i></i><div><b>Ambiente demonstrativo</b><small>Sem dinheiro real</small></div></div><div class="profile"><div class="avatar">RT</div><div><b id="sideUser">Investidor Demo</b><small>Conta local gratuita</small></div></div></div></aside>
-<main class="main"><header class="topbar"><div><div class="eyebrow">RESORT TRADE <span>/</span> <span id="today"></span></div><h1 id="viewTitle">Visão geral</h1></div><div class="top-right"><span class="market-indicator"><i></i> SIMULAÇÃO</span><button class="icon-btn" id="refreshBtn" title="Atualizar painel">↻</button><button class="account-btn" id="accountBtn"><span class="avatar mini">RT</span><span id="topUser">Conta demo</span>⌄</button></div></header>
-<section class="view active" id="dashboard"><div class="hero"><div><span class="eyebrow green">PROFESSIONAL MARKET WORKSPACE</span><h2>Decisões melhores começam com <em>prática.</em></h2><p>Acompanhe mercados, teste estratégias e entenda seus resultados — sem arriscar capital real.</p><button class="primary" data-open="simulator">Abrir simulador <b>→</b></button></div><div class="hero-orb"><div class="orb-ring"></div><div class="orb-core">RT</div><span class="orb-tag">MARKET<br>INTELLIGENCE</span></div></div>
-<div class="stats"><article class="stat"><span>Saldo disponível</span><strong id="balance">R$ 10.000,00</strong><small>Capital virtual</small></article><article class="stat"><span>Patrimônio estimado</span><strong id="equity">R$ 10.000,00</strong><small>Saldo + posições</small></article><article class="stat"><span>Resultado realizado</span><strong id="realized">R$ 0,00</strong><small>Operações encerradas</small></article><article class="stat"><span>Operações concluídas</span><strong id="tradeCount">0</strong><small>Histórico desta conta</small></article></div>
-<div class="grid-two"><article class="panel chart-panel"><div class="panel-head"><div><span class="eyebrow">MARKET CHART</span><h3 id="chartHeading">Bitcoin · BTC/USD</h3></div><select id="chartAsset" class="select"></select></div><div id="tvChart" class="tv-chart"></div><div class="tv-credit"><span>Gráfico e dados exibidos pelo TradingView, sujeitos à disponibilidade e aos atrasos da fonte.</span><a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">Gráficos por TradingView ↗</a></div></article>
-<article class="panel"><div class="panel-head"><div><span class="eyebrow">WATCHLIST</span><h3>Ativos acompanhados</h3></div><button class="link-btn" data-open="markets">Ver mercado →</button></div><div id="dashWatch"></div></article></div>
-<div class="grid-two bottom-grid"><article class="panel"><div class="panel-head"><div><span class="eyebrow">RECENT ACTIVITY</span><h3>Últimas operações</h3></div><button class="link-btn" data-open="history">Ver tudo →</button></div><div id="recentTrades" class="empty">Nenhuma operação por enquanto.</div></article><article class="panel insight"><span class="eyebrow">RISK DESK · NOTA DE ESTUDO</span><h3>Antes de entrar, defina onde sua ideia deixa de fazer sentido.</h3><p>Planeje o risco, o tamanho da posição e o cenário de saída antes de simular uma ordem. Uma estratégia precisa ser avaliada por uma amostra de operações, não por um único resultado.</p><button class="link-btn" data-open="learn">Ir para academia →</button></article></div></section>
-<section class="view" id="markets"><div class="section-intro"><div><span class="eyebrow">ASSET DISCOVERY</span><h2>Mercados</h2><p>Pesquise ativos e adicione-os à sua lista. Preços do simulador são ilustrativos, não cotações ao vivo.</p></div><input id="marketSearch" class="search" placeholder="⌕  Buscar ativo ou símbolo..."></div><div class="panel table-panel"><table><thead><tr><th>ATIVO</th><th>PREÇO DEMO</th><th>VARIAÇÃO ILUSTRATIVA</th><th>CLASSE</th><th>ACOMPANHAR</th><th></th></tr></thead><tbody id="marketRows"></tbody></table></div><p class="disclaimer">Os valores de execução são fictícios e independentes do gráfico TradingView. Não representam preços negociáveis.</p></section>
-<section class="view" id="simulator"><div class="section-intro"><div><span class="eyebrow">PAPER TRADING</span><h2>Mesa de operações</h2><p>Ordens fictícias com carteira local. Nenhuma ordem é enviada a corretoras ou bolsas.</p></div><span class="tag green-tag">● MODO DEMO</span></div><div class="trade-layout"><article class="panel order-panel"><div class="panel-head"><div><span class="eyebrow">NEW ORDER</span><h3>Criar ordem</h3></div><span class="tag">SIMULADA</span></div><label>Ativo</label><select id="orderAsset" class="field"></select><div class="quote"><span>Preço demonstrativo</span><b id="orderPrice">—</b></div><label>Lado da operação</label><div class="toggle"><button class="selected buy" data-side="buy">Comprar</button><button data-side="sell">Vender</button></div><label>Tipo de ordem</label><select id="orderType" class="field"><option value="market">Mercado (executar agora)</option><option value="limit">Limitada (executar se atingir o preço)</option></select><label>Quantidade</label><input id="orderQty" class="field" type="number" min="0.000001" step="any" value="0.01"><div id="limitWrap" class="hidden"><label>Preço limite (R$)</label><input id="limitPrice" class="field" type="number" min="0.000001" step="any"></div><div class="order-total"><span>Valor estimado</span><b id="orderTotal">—</b></div><button id="placeOrder" class="primary full">Comprar ativo</button><p class="muted tiny">Ordens limitadas ficam pendentes e só são executadas quando o preço demonstrativo alcançar o limite. Taxa de simulação: 0,1%.</p><div id="orderMessage" class="message" aria-live="polite"></div></article><div class="stack"><article class="panel"><div class="panel-head"><div><span class="eyebrow">OPEN ORDERS</span><h3>Ordens pendentes</h3></div></div><div id="pendingOrders" class="empty">Nenhuma ordem pendente.</div></article><article class="panel"><div class="panel-head"><div><span class="eyebrow">POSITIONS</span><h3>Posições abertas</h3></div><button class="link-btn" data-open="portfolio">Carteira →</button></div><div id="orderPositions" class="empty">Nenhuma posição aberta.</div></article></div></div></section>
-<section class="view" id="portfolio"><div class="section-intro"><div><span class="eyebrow">PORTFOLIO OVERVIEW</span><h2>Minha carteira</h2><p>Distribuição e resultado das posições da conta selecionada.</p></div><button class="secondary" id="exportPortfolio">Exportar CSV ↓</button></div><div class="stats compact"><article class="stat"><span>Saldo em caixa</span><strong id="portfolioCash">R$ 10.000,00</strong></article><article class="stat"><span>Valor das posições</span><strong id="positionValue">R$ 0,00</strong></article><article class="stat"><span>Resultado não realizado</span><strong id="unrealized">R$ 0,00</strong></article></div><article class="panel table-panel"><table><thead><tr><th>ATIVO</th><th>QUANTIDADE</th><th>PREÇO MÉDIO</th><th>PREÇO DEMO</th><th>VALOR</th><th>RESULTADO</th></tr></thead><tbody id="portfolioRows"></tbody></table><div id="portfolioEmpty" class="empty">Sua carteira ainda está vazia. Faça uma operação simulada para começar.</div></article></section>
-<section class="view" id="history"><div class="section-intro"><div><span class="eyebrow">EXECUTION LOG</span><h2>Histórico</h2><p>Registro de operações e resultados realizados na conta atual.</p></div><button class="secondary" id="exportHistory">Exportar CSV ↓</button></div><article class="panel table-panel"><table><thead><tr><th>DATA / HORA</th><th>ATIVO</th><th>TIPO</th><th>QTD.</th><th>PREÇO</th><th>TAXA</th><th>RESULTADO</th></tr></thead><tbody id="historyRows"></tbody></table><div id="historyEmpty" class="empty">Nenhuma operação registrada.</div></article></section>
-<section class="view" id="alerts"><div class="section-intro"><div><span class="eyebrow">PRICE MONITOR</span><h2>Alertas de preço</h2><p>Crie alertas com base nos preços demonstrativos desta versão.</p></div></div><div class="grid-two"><article class="panel form-panel"><h3>Novo alerta</h3><label>Ativo</label><select id="alertAsset" class="field"></select><label>Condição</label><select id="alertCondition" class="field"><option value="above">Quando ficar acima de</option><option value="below">Quando ficar abaixo de</option></select><label>Preço-alvo (R$)</label><input id="alertTarget" class="field" type="number" min="0.000001" step="any" placeholder="Ex.: 70000"><button id="addAlert" class="primary full">Criar alerta</button><div id="alertMessage" class="message"></div></article><article class="panel"><h3>Alertas cadastrados</h3><div id="alertList" class="empty">Você ainda não criou alertas.</div></article></div></section>
-<section class="view" id="news"><div class="section-intro"><div><span class="eyebrow">MARKET BRIEFING</span><h2>Notícias e pesquisa</h2><p>Atalhos para fontes financeiras. Os links abrem os sites de origem; não há feed próprio nesta versão.</p></div></div><div class="cards"><a class="resource" href="https://www.reuters.com/markets/" target="_blank" rel="noopener"><span class="eyebrow">GLOBAL MARKETS</span><h3>Reuters · Markets</h3><p>Cobertura internacional de mercados e economia.</p><b>Abrir fonte ↗</b></a><a class="resource" href="https://www.infomoney.com.br/" target="_blank" rel="noopener"><span class="eyebrow">BRASIL</span><h3>InfoMoney</h3><p>Notícias, análises e educação financeira.</p><b>Abrir fonte ↗</b></a><a class="resource" href="https://www.bcb.gov.br/" target="_blank" rel="noopener"><span class="eyebrow">MACROECONOMIA</span><h3>Banco Central do Brasil</h3><p>Comunicados, indicadores e decisões oficiais.</p><b>Abrir fonte ↗</b></a><a class="resource" href="https://www.gov.br/investidor/pt-br" target="_blank" rel="noopener"><span class="eyebrow">INVESTOR EDUCATION</span><h3>Portal do Investidor · CVM</h3><p>Materiais para compreender riscos e produtos.</p><b>Abrir fonte ↗</b></a></div></section>
-<section class="view" id="calendar"><div class="section-intro"><div><span class="eyebrow">ECONOMIC EVENTS</span><h2>Calendário econômico</h2><p>Fontes oficiais para acompanhar divulgações. Datas e horários devem ser confirmados na origem.</p></div></div><div class="cards"><a class="resource" href="https://www.bcb.gov.br/controleinflacao/copom" target="_blank" rel="noopener"><span class="eyebrow">BRASIL · JUROS</span><h3>Agenda do Copom</h3><p>Reuniões e decisões sobre a taxa Selic.</p><b>Consultar agenda ↗</b></a><a class="resource" href="https://www.ibge.gov.br/calendario-de-divulgacoes.html" target="_blank" rel="noopener"><span class="eyebrow">BRASIL · INDICADORES</span><h3>Calendário IBGE</h3><p>Datas de divulgação de inflação, atividade e outros indicadores.</p><b>Consultar agenda ↗</b></a><a class="resource" href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noopener"><span class="eyebrow">EUA · FED</span><h3>Calendário FOMC</h3><p>Reuniões de política monetária dos Estados Unidos.</p><b>Consultar agenda ↗</b></a></div></section>
-<section class="view" id="learn"><div class="section-intro"><div><span class="eyebrow">RESORT ACADEMY</span><h2>Academia de trading</h2><p>Conteúdo educacional para praticar conceitos antes de assumir riscos.</p></div></div><div class="cards"><article class="resource lesson"><span class="eyebrow">01 · FUNDAMENTOS</span><h3>Como funciona uma ordem?</h3><p>Entenda preço, quantidade, ordem a mercado e ordem limitada.</p><button class="link-btn" data-lesson="order">Estudar conceito →</button></article><article class="resource lesson"><span class="eyebrow">02 · GESTÃO DE RISCO</span><h3>Risco por operação</h3><p>Aprenda a pensar em perda potencial, tamanho de posição e diversificação.</p><button class="link-btn" data-lesson="risk">Estudar conceito →</button></article><article class="resource lesson"><span class="eyebrow">03 · ANÁLISE TÉCNICA</span><h3>RSI, MACD e médias</h3><p>Conheça indicadores e por que nenhum deles prevê o futuro sozinho.</p><button class="link-btn" data-lesson="indicators">Estudar conceito →</button></article><article class="resource lesson"><span class="eyebrow">04 · PSICOLOGIA</span><h3>Disciplina e diário</h3><p>Registre hipóteses, evite decisões impulsivas e revise seus erros.</p><button class="link-btn" data-lesson="journal">Estudar conceito →</button></article></div><div id="lessonDetail" class="panel lesson-detail hidden"></div></section>
-<section class="view" id="ranking"><div class="section-intro"><div><span class="eyebrow">DEMO COMMUNITY</span><h2>Ranking demonstrativo</h2><p>Classificação fictícia para ilustrar uma competição. Não representa usuários reais nem resultados auditados.</p></div></div><article class="panel table-panel"><table><thead><tr><th>#</th><th>PERFIL FICTÍCIO</th><th>RESULTADO DEMO</th><th>RENTABILIDADE</th></tr></thead><tbody id="rankingRows"></tbody></table></article></section>
-<footer><b>RESORT TRADE 4.0</b><span>Plataforma educacional e simulador — não é corretora.</span><span class="footer-right">Cotações demonstrativas; gráficos TradingView com atribuição.</span></footer></main></div>
-<dialog id="accountDialog" class="modal"><form method="dialog"><button class="close" aria-label="Fechar">×</button><span class="eyebrow">LOCAL DEMO PROFILE</span><h2>Contas demonstrativas</h2><p>Crie ou selecione um perfil salvo somente neste navegador.</p><label>Nome do perfil</label><input id="profileName" class="field" maxlength="24" placeholder="Ex.: Minha conta demo"><button type="button" id="createProfile" class="primary full">Criar perfil</button><div class="divider"></div><div id="profileList"></div><p class="muted tiny">Atenção: perfis e dados ficam no armazenamento local do navegador. Isto não é autenticação segura nem sincroniza entre dispositivos.</p></form></dialog>
-<div id="toast" class="toast" role="status"></div><script src="app.js"></script></body></html>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08111b">
+  <title>RESORT TRADE 4.0 — Terminal de Mercado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://s3.tradingview.com/tv.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" data-page="overview">
+      <span class="brand-mark">R</span><span><b>RESORT<span>TRADE</span></b><small>MARKET TERMINAL 4.0</small></span>
+    </a>
+    <div class="side-label">MENU PRINCIPAL</div>
+    <nav class="nav">
+      <button class="nav-link active" data-page="overview"><span>▦</span> Visão geral</button>
+      <button class="nav-link" data-page="markets"><span>⌁</span> Mercados</button>
+      <button class="nav-link" data-page="simulator"><span>⇄</span> Simulador</button>
+      <button class="nav-link" data-page="history"><span>◷</span> Histórico</button>
+      <button class="nav-link" data-page="learn"><span>▤</span> Aprender</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="demo-status"><i></i><div><b>Conta demonstrativa</b><small>Dinheiro fictício</small></div></div>
+      <button class="profile" id="accountButton"><span class="avatar">RT</span><span><b>Investidor Demo</b><small>Plano gratuito</small></span><span class="dots">•••</span></button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="menuToggle" aria-label="Abrir menu">☰</button>
+      <div><div class="eyebrow">TERMINAL DE MERCADO / <span id="today"></span></div><h1 id="pageTitle">Visão geral</h1></div>
+      <div class="top-actions"><span class="live-pill"><i></i> WIDGET DE MERCADO</span><button class="icon-btn" id="refreshBtn" title="Atualizar widgets">↻</button><button class="account-chip" id="accountChip"><span class="avatar">RT</span> Conta demo⌄</button></div>
+    </header>
+
+    <section class="page active" id="page-overview">
+      <section class="panel ticker-panel">
+        <div class="panel-heading"><div><div class="eyebrow">MERCADO EM TEMPO REAL*</div><h3>Cotações acompanhadas</h3></div><span class="tag">TradingView</span></div>
+        <div class="tradingview-widget-container ticker-container"><div class="tradingview-widget-container__widget"></div></div>
+        <p class="fine-print">*Cotações e disponibilidade dependem do ativo, da bolsa e das condições do TradingView. Conteúdo informativo; pode haver atraso.</p>
+      </section>
+      <div class="welcome-row"><div><h2>Bem-vindo ao seu terminal.</h2><p>Acompanhe os ativos e pratique estratégias sem arriscar dinheiro real.</p></div><span class="environment">● AMBIENTE DE TESTE</span></div>
+      <section class="stats-grid">
+        <article class="stat-card"><div>Saldo disponível <span>＄</span></div><strong id="balanceValue">R$ 10.000,00</strong><small>Capital virtual para simulação</small></article>
+        <article class="stat-card"><div>Patrimônio total <span>◇</span></div><strong id="equityValue">R$ 10.000,00</strong><small>Saldo + posições abertas</small></article>
+        <article class="stat-card"><div>Resultado realizado <span>↗</span></div><strong class="positive" id="pnlValue">R$ 0,00</strong><small>Lucro ou prejuízo fechado</small></article>
+        <article class="stat-card"><div>Operações concluídas <span>⌗</span></div><strong id="tradesValue">0</strong><small>Ordens finalizadas</small></article>
+      </section>
+      <section class="content-grid">
+        <article class="panel chart-panel"><div class="panel-heading"><div><div class="eyebrow">GRÁFICO DE MERCADO</div><h3 id="overviewChartTitle">Bitcoin · BTC / USD</h3></div><span class="tag">Referência de mercado</span></div><div id="overviewTradingView" class="tv-chart"></div></article>
+        <article class="panel watchlist"><div class="panel-heading"><div><div class="eyebrow">SIMULAÇÃO</div><h3>Lista de ativos demonstrativos</h3></div><button class="text-btn" data-page="markets">Ver todos →</button></div><div id="overviewAssets"></div></article>
+      </section>
+      <section class="panel positions-panel"><div class="panel-heading"><div><div class="eyebrow">CARTEIRA</div><h3>Posições abertas</h3></div><button class="text-btn" data-page="simulator">Nova operação →</button></div><div id="overviewPositions" class="empty-state">Você ainda não possui posições abertas.</div></section>
+    </section>
+
+    <section class="page" id="page-markets">
+      <div class="section-intro"><div><div class="eyebrow">ACOMPANHAMENTO</div><h2>Mercados</h2><p>Selecione um ativo para abrir o gráfico e preparar uma simulação.</p></div></div>
+      <div class="market-grid" id="marketCards"></div>
+      <article class="panel chart-panel market-chart-panel"><div class="panel-heading"><div><div class="eyebrow">GRÁFICO INTERATIVO</div><h3 id="marketChartTitle">Bitcoin · BTC / USD</h3></div><span class="tag">TradingView</span></div><div id="marketsTradingView" class="tv-chart"></div></article>
+    </section>
+
+    <section class="page" id="page-simulator">
+      <div class="section-intro"><div><div class="eyebrow">AMBIENTE DE TESTE</div><h2>Simulador de operações</h2><p>Treine compra e venda usando saldo virtual. Nenhuma ordem é enviada a uma corretora.</p></div></div>
+      <div class="sim-layout">
+        <article class="panel order-panel"><div class="eyebrow">NOVA ORDEM</div><h3>Configurar operação</h3>
+          <label>Ativo<select id="assetSelect"><option value="BTCUSDT">Bitcoin (BTC/USD)</option><option value="ETHUSDT">Ethereum (ETH/USD)</option><option value="PETR4">Petrobras (PETR4)</option><option value="VALE3">Vale (VALE3)</option><option value="USDBRL">Dólar (USD/BRL)</option></select></label>
+          <div class="order-tabs"><button class="selected" data-side="buy">Comprar</button><button data-side="sell">Vender posição</button></div>
+          <label>Valor da operação (R$)<input id="orderAmount" type="number" min="1" step="0.01" value="500"></label>
+          <div class="order-info"><span>Tipo de conta</span><b>Demo · R$ virtual</b></div>
+          <div class="order-info"><span>Saldo disponível</span><b id="simBalance">R$ 10.000,00</b></div>
+          <button class="primary-btn" id="submitOrder">Confirmar compra simulada</button><p class="fine-print">Os preços usados no simulador são ilustrativos e não representam execução real ou cotação garantida.</p>
+          <div id="orderMessage" class="notice" aria-live="polite"></div>
+        </article>
+        <article class="panel chart-panel"><div class="panel-heading"><div><div class="eyebrow">ANÁLISE VISUAL</div><h3>Gráfico TradingView</h3></div></div><div id="simTradingView" class="tv-chart"></div></article>
+      </div>
+    </section>
+
+    <section class="page" id="page-history">
+      <div class="section-intro"><div><div class="eyebrow">REGISTRO DA CONTA DEMO</div><h2>Histórico de operações</h2><p>Consulte suas compras e vendas simuladas.</p></div><button class="outline-btn" id="exportHistory">Exportar CSV</button></div>
+      <article class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>Data</th><th>Ativo</th><th>Operação</th><th>Valor</th><th>Status</th></tr></thead><tbody id="historyRows"><tr><td colspan="5" class="empty-state">Nenhuma operação registrada.</td></tr></tbody></table></div></article>
+    </section>
+
+    <section class="page" id="page-learn">
+      <div class="section-intro"><div><div class="eyebrow">CENTRO DE CONHECIMENTO</div><h2>Aprender a investir</h2><p>Conceitos essenciais para entender o mercado antes de operar.</p></div></div>
+      <div class="learn-grid">
+        <article class="panel lesson"><span class="lesson-icon">◈</span><div class="eyebrow">01 · FUNDAMENTOS</div><h3>O que é uma ação?</h3><p>Uma ação representa uma pequena parcela do capital de uma empresa. Seu preço pode subir ou cair conforme expectativas, resultados e condições do mercado.</p></article>
+        <article class="panel lesson"><span class="lesson-icon">⌁</span><div class="eyebrow">02 · GRÁFICOS</div><h3>Como ler candles?</h3><p>Candles mostram abertura, fechamento, máxima e mínima em um intervalo. Eles ajudam a visualizar movimentos, mas não garantem o próximo preço.</p></article>
+        <article class="panel lesson"><span class="lesson-icon">⚖</span><div class="eyebrow">03 · RISCO</div><h3>Gestão de risco</h3><p>Defina previamente quanto aceita perder, evite concentrar todo o capital em um ativo e nunca opere com dinheiro necessário para despesas essenciais.</p></article>
+        <article class="panel lesson"><span class="lesson-icon">◎</span><div class="eyebrow">04 · ESTRATÉGIA</div><h3>Indicadores técnicos</h3><p>Médias móveis, RSI e MACD resumem aspectos do histórico de preços. São ferramentas de análise, não sinais infalíveis de compra ou venda.</p></article>
+      </div>
+    </section>
+
+    <footer>RESORT TRADE 4.0 <span>Plataforma demonstrativa para fins educacionais. Não é uma corretora.</span></footer>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
