@@ -1,4 +1,4 @@
-# RESORT TRADE 4.0 — pacote demonstrativo
+# RESORT TRADE 4.1 — revisão visual — pacote demonstrativo
 
 ## Arquivos
 - `index.html` — estrutura da plataforma
