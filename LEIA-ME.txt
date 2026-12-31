@@ -24,3 +24,4 @@ Alternativa: publique pelo GitHub conectando um repositório em Cloudflare Pages
 - Não há login, banco de dados, integração com corretora ou envio de ordens reais.
 - O Google Fonts pode não carregar sem internet; o site continua usando fontes alternativas.
 - O estado do simulador não é persistido após atualizar a página.
+- publicação do site.
