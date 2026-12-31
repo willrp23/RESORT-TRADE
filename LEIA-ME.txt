@@ -1,19 +1,43 @@
-RESORT TRADE 3.0 — INSTRUÇÕES
+RESORT TRADE 4.0 — PROFESSIONAL TERMINAL
+========================================
 
-Arquivos: index.html, style.css, app.js.
+ARQUIVOS
+- index.html: estrutura das páginas e widgets TradingView.
+- style.css: visual premium responsivo.
+- app.js: simulador, contas locais, carteira, alertas, histórico, exportação e navegação.
 
-PUBLICAÇÃO NO GITHUB PAGES
-1. Abra o repositório willrp23/RESORT-TRADE.
-2. Abra cada arquivo index.html, style.css e app.js.
-3. Clique no lápis (Edit this file), substitua todo o conteúdo pelo arquivo correspondente desta versão e confirme em Commit changes, diretamente na branch main.
-4. Aguarde o GitHub Pages concluir a publicação.
-5. Abra o endereço do site e pressione Ctrl+F5 para limpar o cache.
+COMO TESTAR
+1. Extraia o ZIP.
+2. Abra a pasta RESORT_TRADE_4.0.
+3. Dê dois cliques em index.html para abrir no navegador.
+4. É necessária conexão com a internet para carregar fontes e gráficos externos do TradingView.
 
-NOVIDADES 3.0
-- Selo visual de atribuição com link para o TradingView junto ao gráfico.
-- Crédito clicável TradingView também na legenda do gráfico.
-- Mantidos o ticker, os gráficos externos, os indicadores RSI e MACD e a seleção de ativos/períodos.
-- Mantidos o simulador, carteira virtual, histórico e área de aprendizagem.
+COMO PUBLICAR NO GITHUB PAGES
+1. Abra https://github.com/willrp23/RESORT-TRADE
+2. Entre no repositório e abra cada arquivo atual (index.html, style.css e app.js).
+3. Para cada arquivo, use Edit (ícone de lápis), substitua TODO o conteúdo pelo arquivo correspondente desta pasta e faça Commit changes diretamente na branch main.
+4. Não envie a pasta como uma subpasta. Os três arquivos precisam ficar na raiz do repositório.
+5. Em Settings > Pages, confirme Deploy from a branch, main e /(root).
+6. Aguarde o deployment github-pages ficar verde em Actions e atualize o site com Ctrl+F5.
 
-IMPORTANTE
-O selo é uma atribuição à fonte do gráfico, não significa parceria, patrocínio ou certificação da RESORT TRADE pelo TradingView. Os widgets dependem de internet e da disponibilidade dos ativos no TradingView. Cotações podem ter atraso. Valores do simulador e da carteira são fictícios; nenhuma ordem é enviada a corretoras.
+FUNCIONALIDADES 4.0
+- Interface premium e responsiva.
+- Gráfico TradingView com atribuição e seleção de ativos.
+- Simulador de compra/venda a mercado e ordens limitadas pendentes.
+- Carteira, preço médio, P&L estimado e taxa de simulação de 0,1%.
+- Histórico e exportação CSV.
+- Watchlist/favoritos e alertas locais de preço.
+- Links para notícias e calendários oficiais.
+- Academia educacional, ranking demonstrativo e perfis demo locais.
+
+LIMITAÇÕES IMPORTANTES
+- Não é corretora e não movimenta dinheiro real.
+- Preços usados para executar simulações são FIXOS/ILUSTRATIVOS e não são cotações em tempo real. O gráfico TradingView é uma incorporação separada e não alimenta os preços do simulador.
+- Perfis e dados ficam no localStorage do navegador, neste dispositivo e navegador. Não existe login seguro, servidor, sincronização, recuperação de senha ou isolamento real entre usuários.
+- Alertas são verificados quando o usuário atualiza o painel; não rodam em segundo plano.
+- Ranking, calendário e notícias são demonstrativos/links externos, não um feed integrado.
+
+PARA TRANSFORMAR EM SERVIÇO MULTIUSUÁRIO REAL
+Será necessário backend (por exemplo, Supabase/Firebase), autenticação, banco de dados com regras de acesso, validação server-side, proteção contra abuso, política de privacidade, termos de uso e revisão de segurança. Não armazenar senhas em localStorage. Integração financeira real exige provedor/corretora, credenciais seguras e conformidade regulatória.
+
+TradingView: os gráficos incorporados são fornecidos pela TradingView e seguem os termos/condições da plataforma. RESORT TRADE não é afiliada à TradingView.
